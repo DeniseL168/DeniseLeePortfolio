@@ -1,0 +1,202 @@
+/* Apply box-sizing to avoid overflow issues */
+* {
+    box-sizing: border-box;
+}
+
+/* General container settings */
+body {
+    margin: 0; /* Remove default margin */
+    background: linear-gradient(-4deg, transparent 60%, rgb(225, 202, 162)40%);
+    background-size: 100vw 100vh; /* Ensure full screen coverage */
+    background-repeat: no-repeat;
+    width: 100vw; /* Full width */
+    height: 100vh; /* Full height */
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+#border {
+    display: flex;
+    justify-content: center;
+    width: 100vw;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 10px 0;
+    z-index: 1000;
+    background-color: white; /* ✅ Add this line */
+}
+
+
+button {
+    font-weight: bold;
+    font-size: 1.2rem; /* Responsive font size */
+    display: inline-block;
+    background-color: white;
+    color:  rgb(174, 155, 121);
+    padding: 10px 20px; /* Vertical and horizontal padding */
+    text-decoration: none;
+    border: 2px solid   rgb(174, 155, 121); /* Add border to define shape */
+    border-radius: 50px; /* Create oval shape */
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s; /* Smooth transition for hover effect */
+    line-height: 1; /* Ensure button text is centered vertically */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow effect */
+}
+
+/* Hover effect for buttons */
+button:hover {
+    background-color:rgb(225, 202, 162); /* Change background color on hover */
+    color:  rgb(174, 155, 121); /* Maintain text color */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Increase shadow effect on hover */
+}
+
+/* Content container */
+#center {
+    max-width: 1000px; /* Set max width */
+    width: 90%; /* Ensure it adapts to smaller screens */
+    padding: 15px;
+    margin: 0 auto; /* Center container */
+    display: flex;
+    flex-direction: column; /* Stack content vertically on smaller screens */
+}
+
+/* Text alignment */
+.text { 
+    margin-right: 3vw;
+}
+
+/* Content flexbox alignment for side-by-side layout */
+.content {
+    display: flex;
+    align-items: center; /* Vertically center the content */
+    justify-content: space-between; /* Space out the image and text */
+    margin-top: 80px;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+/* Image styling */
+img {
+    width: 24vw; /* Make image take 35% of the container width */
+    height: auto; /* Maintain aspect ratio */
+    margin-bottom: -1rem; /* Add some space between the image and text */
+    border-radius: 15px; /* Adjust the value for more or less curvature */
+    transition: transform 0.3s ease; /* Smooth transition for hover effect */
+}
+
+
+img[src="phone.jpg"],
+img[src="mailicon.png"] {
+    margin-left: 1rem;
+    max-width: 15%; /* Resize the specific icons */
+}
+img[src="instagramicon.png"]{
+    max-width: 12%; /* Resize the specific icons */
+}
+
+img[src="instagramicon.png"]:hover {
+    transform: scale(1.2); /* Increase size */
+    content: url('instagramicon-hover.png'); /* Change icon on hover */
+}
+img[src="phone.jpg"]:hover {
+    transform: scale(1.2); /* Increase size */
+    content: url('phonehover.png'); /* Change icon on hover */
+}
+
+
+img[src="mailicon.png"]:hover {
+    transform: scale(1.2); /* Increase size */
+    content: url('mailicon-hover.png'); /* Change icon on hover */
+}
+
+h1 {
+    font-size: 8vw;
+    color: rgb(57, 54, 57);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin: 0;
+    margin-top: 4vw;
+    margin-bottom: 7vw;
+
+
+    /* Rotate the h1 */
+   
+}
+
+
+h2 {
+    font-size: 1.5vw; /* Smaller subtitle */
+    color: rgb(57, 54, 57);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+
+#wavy-border {
+    width: 100vw;
+    height: 11vw;
+    color: rgb(174, 155, 121);
+    margin-top: 7vw;
+}
+
+/* Ensure wavy border is positioned correctly */
+#container {
+    margin-bottom: 0;
+}
+
+/* Bottom border styling */
+#border2 {
+    margin-top: 10px;
+    width: 100vw;
+    height: 20px;
+    background-color: rgb(174, 155, 121);
+    display: flex;
+    justify-content: center; /* Horizontally center */
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 1024px) {
+    .content {
+        flex-direction: column; /* Stack image and text vertically on smaller screens */
+        align-items: center; /* Center-align the content */
+    }
+
+    img[src="Untitled304_20240908211047.png"] {
+        width: 50%; /* Full width image on small screens */
+        margin: 0 450px 50px 0; /* Add margin for spacing */
+    }
+
+    .competitions-container {
+        width: 50%; /* Adjust competition container width for smaller screens */
+    }
+
+    .text {
+        max-width: 100%; /* Full width text on small screens */
+        margin-left: 0;
+    }
+
+    h1 {
+        font-size: 6vw; /* Smaller heading */
+    }
+
+    h2 {
+        font-size: 3vw; /* Smaller subtitle */
+    }
+
+    p {
+        font-size: 2vw; /* Adjust paragraph font size */
+    }
+}
+
+/* Responsive adjustments for large screens */
+@media (min-width: 1440px) {
+    #center {
+        max-width: 1200px; /* Limit max-width for readability */
+    }
+
+    h1 {
+        font-size: 100px; /* Adjust font size for large screens */
+    }
+
+    h2 {
+        font-size: 50px; /* Adjust subtitle font size */
+    }
+}

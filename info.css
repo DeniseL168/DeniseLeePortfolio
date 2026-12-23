@@ -1,0 +1,137 @@
+/* Apply box-sizing to avoid overflow issues */
+* {
+    box-sizing: border-box;
+}
+
+/* General container settings */
+body {
+    margin: 0;
+    background: linear-gradient(-4deg, transparent 60%, rgb(225, 202, 162) 40%);
+    background-size: 100% 100vh; /* Use 100% instead of 100vw */
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden; /* prevent horizontal scroll */
+}
+
+#border {
+    display: flex;
+    justify-content: center;
+    width: 100vw;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 10px 0;
+    z-index: 1000;
+    background-color: white;
+}
+
+button {
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: inline-block;
+    background-color: white;
+    color: rgb(174, 155, 121);
+    padding: 10px 20px;
+    border: 2px solid rgb(174, 155, 121);
+    border-radius: 50px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+    line-height: 1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#center {
+    max-width: none;  
+    width: 100%;     /* use 100% instead of 100vw */
+    padding: 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 80px;
+    flex-wrap: nowrap;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    gap: 20px;
+}
+
+.text {
+    margin-right: 3vw;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+}
+
+h1 {
+    font-size: clamp(1rem, 5vw, 100px);
+    color: rgb(57, 54, 57);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin: 3rem;
+    margin-top: 4vw;
+}
+
+.item-box {
+    position: relative;  /* create stacking context */
+    z-index: 1;          /* on top of borders */
+    border: 3px solid rgb(174, 155, 121);
+    padding: 1rem;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255);
+    text-align: center;
+    width: calc((100% - 40px) / 3); /* 3 items minus total gap */
+    max-width: none;
+    margin: 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.item-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.item-box a {
+    display: inline-block;
+}
+
+.item-box img {
+    width: 100%;
+    height: 15vw;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    object-fit: cover;
+}
+
+/* Wavy border behind item boxes */
+#wavy-border {
+    position: relative;  /* keep in flow */
+    z-index: 0;          /* behind item boxes */
+    width: 100%;
+    height: 9vw;
+    color: rgb(174, 155, 121);
+    margin-top: -7vw;
+}
+
+/* Bottom border behind item boxes */
+#border2 {
+    position: relative;  /* keep in flow */
+    z-index: 0;          /* behind item boxes */
+    margin-top: rem;
+    width: 100%;         /* full width */
+    height: 20px;
+    background-color: rgb(174, 155, 121);
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
