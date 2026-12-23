@@ -1,0 +1,781 @@
+/* Apply box-sizing to avoid overflow issues */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(-1deg, transparent 82%, rgb(225, 202, 162) 30%);
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100vw;
+    height: auto;
+    min-height: 150vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+p {
+    font-size: 2vw;
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+    font-style: italic;
+    color: rgb(57, 54, 57);
+}
+
+/* Navigation bar */
+#border {
+    display: flex;
+    justify-content: center;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 0.5rem 0;
+    z-index: 1000;
+    background-color: white;
+}
+
+.bunny-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15vw, 1fr));
+    max-width: 95vw;     /* increased from 80vw */
+    width: 95vw;         /* increased from 80vw */
+    grid-auto-rows: auto;
+    gap: 1rem;
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 1rem;
+    margin: auto;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+.bunny-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15vw, 1fr));
+    max-width: 95vw;
+    width: 95vw;
+    grid-auto-rows: auto;
+    gap: 1rem;
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 1rem;
+    margin: auto;
+
+    /* Remove fixed max height and overflow */
+    /* max-height: 100vh; */  /* remove this */
+    /* overflow-y: auto; */   /* remove this */
+
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+.bunny-container::-webkit-scrollbar {
+    width: 8px;
+}
+.bunny-container::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+}
+
+img[src="bunny2.jpg"] {
+    object-position: 30% center;
+}
+img[src="bunny5.jpg"] {
+    object-position: 70% center;
+}
+
+/* Bunny Items */
+.bunny-item {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.4 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #fdfdfd;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+    box-sizing: border-box;
+    padding: 0.5rem;
+}
+
+
+.bunny-item .overlay-x {
+    position: absolute;
+    top: 52%; 
+    left: 50%;
+    transform: translate(-50%, -50%) scaleY(1.5);
+    font-size: 20rem;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    color: rgba(83, 81, 81, 0.4);
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+    line-height: 1;
+}
+
+.bunny-item .overlay-sold {
+    position: absolute;
+    top: 45%; 
+    left: 50%;
+    transform: translate(-50%, -50%) scaleY(1.1);
+    font-size: 3.3rem;
+    font-weight: bolder;
+    font-family: Arial, sans-serif;
+    color: rgb(27, 27, 27);
+    -webkit-text-stroke: 0.1rem white;
+    pointer-events: none;
+    user-select: none;
+    z-index: 13;
+    line-height: 1;
+}
+
+.bunny-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.bunny-title {
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: -1rem;
+}
+.bunny-girl {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: rgb(225, 106, 126);
+    text-align: center;
+    margin-top: 1.5rem;
+}
+.bunny-boy {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: rgb(80, 147, 198);
+    text-align: center;
+    margin-top: 1.5rem;
+}
+.bunny-price {
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-top: -2.5rem;
+}
+.bunny-detail {
+    font-size: 1rem;
+    margin-top: -2.5rem;
+    text-align: center;
+}
+
+/* Content container */
+#center {
+    max-width: 80vw;
+    width: 90%;
+    padding: 1rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+img{
+    width: 30%;
+    max-width: 40%;
+    height: auto;
+    margin-bottom: 1rem;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+img[src="mailicon.png"], img[src="phone.jpg"] {
+    max-width: 4.5rem;
+}
+
+img[src="phone.jpg"]:hover {
+    transform: scale(1.2);
+    content: url('phonehover.png');
+}
+img[src="mailicon.png"]:hover {
+    transform: scale(1.2);
+    content: url('mailicon-hover.png');
+}
+
+h1 {
+    color: rgb(57, 54, 57);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin: 0;
+    font-size: 6vw;
+    margin-top: 1vw;
+}
+
+p2 {
+    font-size: 1.5vw;
+    color: rgb(57, 54, 57);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    padding-top: 1vw;
+}
+
+/* Styling for buttons */
+button {
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: inline-block;
+    background-color: white;
+    color: rgb(174, 155, 121);
+    padding: 10px 20px;
+    text-decoration: none;
+    border: 2px solid rgb(174, 155, 121);
+    border-radius: 50px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+    line-height: 1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+button:hover {
+    background-color: rgb(225, 202, 162);
+    color: rgb(174, 155, 121);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Decorative bottom wave */
+#wavy-border {
+    position: relative;
+    z-index: -2;
+    width: 100%;
+    height: 9vw;
+    color: rgb(174, 155, 121);
+    margin-top: -11vw;
+}
+#border2 {
+    width: 100vw;
+    height: 20px;
+    z-index: -2;
+    background-color: rgb(174, 155, 121);
+    display: flex;
+    justify-content: center;
+}
+
+/* Hover for link wrapping bunny item */
+.bunny-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+.bunny-link:hover .bunny-item {
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    transform: scale(1.02);
+    transition: 0.2s ease;
+}
+
+/* Text + image layout section */
+.text {
+    max-width: 100%;
+    margin-right: 3vw;
+}
+.content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-top: 80px;
+    flex-wrap: nowrap;
+    gap: 20px;
+}
+
+@media (min-width: 700px) and (max-width: 900px) {
+    .bunny-title {
+        margin-bottom: 1rem;
+    }   
+    .bunny-boy {
+        margin-top: -1rem;
+    }  
+     .bunny-girl {
+        margin-top: -1rem;
+        margin-bottom: -2rem;
+    }  
+    .bunny-price {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }      
+     .bunny-detail {
+        font-size: 1.2rem;
+        margin-top: 2rem;
+    }       
+    .bunny-item {
+        width: 28vw;
+        margin-bottom: 1rem;
+    }
+    
+    .content {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 90vw;
+        margin: 2rem auto 0 auto;
+    }
+
+    .text {
+        max-width: 90vw;
+        margin: 1rem auto 4rem auto;
+    }
+
+    /* Align bunny-container with same width */
+    .bunny-container {
+        width: 90vw;
+        margin: 0 auto;
+        justify-items: center;
+        grid-template-columns: repeat(2, 1fr); /* Two items per row */
+        grid-auto-rows: auto;
+    }
+        img[src="mailicon.png"], img[src="phone.png"]{
+                margin-left: -5rem;
+                max-width: 4rem; 
+        }
+        img[src="mailicon.png"]:hover, img[src="phonejh8.png"]:hover{
+            transform: scale(1.2); /* Increase size */
+            content: url('mailicon-hover.png'); /* Change icon on hover */
+        }
+    html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        margin: 0;
+        padding: 0;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none;  /* IE 10+ */
+    }
+
+    .bunny-container::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+
+    body {
+        background: linear-gradient(-2deg, transparent 80%, rgb(225, 202, 162) 30%);
+        width: 100vw;
+        height: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    
+  .bunny-container {
+    grid-template-columns: repeat(3, 1fr); /* Two items per row */
+    gap: 1rem;
+    width: 95vw;
+    max-height: none;
+    overflow: visible;
+    grid-auto-rows: auto; /* Let rows grow based on content */
+  }
+
+
+    /* Bunny image fully centered with no negative margins */
+    img {
+        width: 100%;
+        max-width: 40vw;
+        margin-top:1rem;
+        margin-left: 5rem;
+        display: block;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+    
+    .bunny-title {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-boy {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-girl {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-price {
+        font-weight: bold;
+        font-size: 1.5rem;
+        text-align: center;
+        margin-top: 1rem;
+        margin-left: 0 !important;
+    }
+    .bunny-detail {
+        font-size: 1rem;
+        margin-top: 2rem;
+        text-align: center;
+        margin-left: 0 !important;
+    }
+
+    p {
+        font-size: 2rem;
+        margin: 0 auto 1rem -5rem;
+        font-style: italic;
+        color: rgb(57, 54, 57);
+        text-align: center;
+        max-width: 90vw;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+
+
+    h1 {
+        font-size: 3.5rem;
+        margin: 0 auto 1rem -6rem;
+        text-align: center;
+        max-width: 90vw;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    #border2 {
+        height: 0.8rem;
+        width: 100%;
+    }
+
+}
+
+@media (min-width: 900px) and (max-width: 1200px) {
+   .bunny-title {
+        margin-bottom: 1rem;
+    }   
+    .bunny-boy {
+        margin-top: -1rem;
+    }  
+     .bunny-girl {
+        margin-top: -1rem;
+        margin-bottom: -2rem;
+    }  
+    .bunny-price {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }      
+     .bunny-detail {
+        font-size: 1.2rem;
+        margin-top: 2rem;
+    }       
+    .bunny-item {
+        width: 22vw;
+        margin-bottom: 1rem;
+    }
+    
+
+    .text {
+        max-width: 90vw;
+        margin: 1rem auto 4rem auto;
+    }
+
+img[src="mailicon.png"], img[src="phone.png"]{
+        margin-left: -5rem;
+        max-width: 4rem; 
+}
+img[src="mailicon.png"]:hover, img[src="phonejh8.png"]:hover{
+    transform: scale(1.2); /* Increase size */
+    content: url('mailicon-hover.png'); /* Change icon on hover */
+}
+    html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none;  /* IE 10+ */
+    }
+
+    .bunny-container::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+
+    body {
+        background: linear-gradient(-2deg, transparent 85%, rgb(225, 202, 162) 30%);
+        width: 100vw;
+        height: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    
+  .bunny-container {
+    grid-template-columns: repeat(4, 1fr); /* Two items per row */
+    gap: 1rem;
+    width: 95vw;
+    max-height: none;
+    overflow: visible;
+    grid-auto-rows: auto; /* Let rows grow based on content */
+  }
+
+
+        /* Then update the bunny image rule */
+        img {
+            width: 100%;
+            max-width: 40vw;
+            margin-left: 1px;
+        }
+
+
+        
+    .bunny-title {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-boy {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-girl {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-price {
+        font-weight: bold;
+        font-size: 1.5rem;
+        text-align: center;
+        margin-top: 1rem;
+        margin-left: 0 !important;
+    }
+    .bunny-detail {
+        font-size: 1rem;
+        margin-top: 2rem;
+        text-align: center;
+        margin-left: 0 !important;
+    }
+
+    p {
+        font-size: 5vw;
+        margin: 0 auto 1rem -5rem;
+        font-style: italic;
+        color: rgb(57, 54, 57);
+        text-align: center;
+        max-width: 90vw;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+    p2 {
+        font-size: 2vw; /* Add same styling as p */
+        margin: 0 auto -2rem -5rem;
+        font-style: italic;
+        color: rgb(57, 54, 57);
+        text-align: center;
+        max-width: 90vw;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+        display: block; /* Ensure it behaves like a block element */
+    }
+
+    h1 {
+        font-size: 5.5vw;
+        margin: 0 auto 1rem -5rem;
+        font-style: italic;
+        color: rgb(57, 54, 57);
+        text-align: center;
+        max-width: 90vw;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+    #border2 {
+        height: 0.8rem;
+        width: 100%;
+    }
+
+
+}
+
+/*small screens*/
+@media (max-width: 700px) {
+  img[src="mailicon.png"], img[src="phone.png"]{
+        margin-left: -4rem;
+        max-width: 4rem; 
+}
+img[src="mailicon.png"]:hover, img[src="phonejh8.png"]:hover{
+    transform: scale(1.2); /* Increase size */
+    content: url('mailicon-hover.png'); /* Change icon on hover */
+}
+    html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        margin: 0;
+        padding: 0;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none;  /* IE 10+ */
+    }
+
+    .bunny-container::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+
+    body {
+        background: linear-gradient(-2deg, transparent 87%, rgb(225, 202, 162) 30%);
+        width: 100vw;
+        height: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    
+  .bunny-container {
+    grid-template-columns: repeat(2, 1fr); /* Two items per row */
+    gap: 1rem;
+    width: 90vw;
+    margin: 2rem auto;
+    padding: 1rem;
+    max-height: none;
+    overflow: visible;
+    grid-auto-rows: auto; /* Let rows grow based on content */
+  }
+
+  .bunny-item {
+    width: 100%;
+    height: auto; /* Allow item height to grow */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+
+  .bunny-item img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+
+  }
+  
+    .content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-top: 6rem;
+        width: 90vw;
+        max-width: 90vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .text {
+        max-width: 90vw;
+        margin: 1rem 0 4rem 0;
+        text-align: center;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* Bunny image fully centered with no negative margins */
+    img {
+        width: 100%;
+        max-width: 80vw;
+        margin: 0 auto 1rem -13.25vw;
+        display: block;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+    
+    .bunny-title {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-boy {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-girl {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-price {
+        font-weight: bold;
+        font-size: 1.5rem;
+        text-align: center;
+        margin-top: 1rem;
+        margin-left: 0 !important;
+    }
+    .bunny-detail {
+        font-size: 1rem;
+        margin-top: 2rem;
+        text-align: center;
+        margin-left: 0 !important;
+    }
+
+    p {
+        font-size: 1.5rem;
+        margin: 0 auto 1rem -5rem;
+        font-style: italic;
+        color: rgb(57, 54, 57);
+        text-align: center;
+        max-width: 90vw;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin: 0 auto 1rem -5rem;
+        margin-top: -2rem;
+        text-align: center;
+        max-width: 90vw;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    #border2 {
+        height: 0.8rem;
+        width: 100%;
+    }
+}

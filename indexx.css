@@ -3,307 +3,896 @@
     box-sizing: border-box;
 }
 
-/* General container settings */
 body {
-    margin: 0; /* Remove default margin */
-    background: linear-gradient(-4deg, transparent 60%, rgb(225, 201, 237) 40%);
-    background-size: 100vw 100vh; /* Ensure full screen coverage */
+    margin: 0;
+    background: linear-gradient(-2deg, transparent 82%, rgb(225, 202, 162) 30%);
+    background-size: cover;
     background-repeat: no-repeat;
-    width: 100vw; /* Full width */
-    height: 100vh; /* Full height */
-    overflow-x: hidden; /* Prevent horizontal scroll */
+    width: 100vw;
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+p {
+    font-size: 2vw;
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+    font-style: italic;
+    color: rgb(57, 54, 57);
 }
 
 /* Navigation bar */
 #border {
     display: flex;
-    justify-content: center; /* Horizontally center */
+    justify-content: center;
     width: 100vw;
-    position: fixed; /* Fix the position */
-    top: 0; /* Align to the top of the viewport */
-    left: 0; /* Align to the left of the viewport */
-    padding: 10px 0; /* Add some padding for better layout */
-    z-index: 1000; /* Ensure it stays above other content */
-}
-
-/* Styles for the competitions container */
-.competitions-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 0.5rem 0;
+    z-index: 1000;
     background-color: white;
-    border-radius: 10px;
+}
+
+.bunny-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15vw, 1fr));
+    max-width: 95vw;     /* increased from 80vw */
+    width: 95vw;         /* increased from 80vw */
+    grid-auto-rows: auto;
+    gap: 1rem;
+    background-color: white;
+    border-radius: 1rem;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    padding: 20px;
-    margin-top: 20px;
-    width: 30vw;
-    flex: 1; /* Allow flexibility in size */
+    padding: 1rem;
+    margin: auto;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+.bunny-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15vw, 1fr));
+    max-width: 95vw;
+    width: 95vw;
+    grid-auto-rows: auto;
+    gap: 1rem;
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 1rem;
+    margin: auto;
+
+    /* Remove fixed max height and overflow */
+    /* max-height: 100vh; */  /* remove this */
+    /* overflow-y: auto; */   /* remove this */
+
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
-/* Wrapper for the two competition containers */
-.competitions-wrapper {
+.bunny-container::-webkit-scrollbar {
+    width: 8px;
+}
+.bunny-container::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+}
+
+img[src="bunny2.jpg"] {
+    object-position: 30% center;
+}
+img[src="bunny5.jpg"] {
+    object-position: 70% center;
+}
+
+/* Bunny Items */
+.bunny-item {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.4 / 1;
     display: flex;
-    gap: 20px; /* Space between the containers */
-    justify-content: space-between;
-    flex-wrap: nowrap; /* Prevent wrapping */
-    width: 100%; /* Full width of the parent container */
-    margin: 0 auto; /* Center the wrapper */
-}
-
-.competitions-header {
-    display: flex;
-    align-items: center; /* Ensure vertical alignment */
-    margin-bottom: 15px;
-}
-
-.trophy-icon {
-    width: 9%; /* Adjust size as needed */
-    height: auto; /* Maintain aspect ratio */
-    margin-right: 10px; /* Space between the trophy and the title */
-}
-
-.competition-item {
-    display: flex;
+    flex-direction: column;
     align-items: center;
-    margin-bottom: 15px;
+    background-color: #fdfdfd;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+    box-sizing: border-box;
+    padding: 0.5rem;
 }
 
-.competition-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-right: 10px;
-    filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.5));
-}
-/* Wrapper for the two competition containers */
 
-
-.competition-title, .competition-detail {
-    margin: 0;
-    color: #333;
-}
-
-.competition-title {
+.bunny-item .overlay-x {
+    position: absolute;
+    top: 52%; 
+    left: 50%;
+    transform: translate(-50%, -50%) scaleY(1.5);
+    font-size: 20rem;
     font-weight: bold;
-    font-size: 1em;
+    font-family: Arial, sans-serif;
+    color: rgba(83, 81, 81, 0.4);
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+    line-height: 1;
 }
 
-.competition-detail {
-    font-size: 0.9em;
-    color: #666;
+.bunny-item .overlay-sold {
+    position: absolute;
+    top: 45%; 
+    left: 50%;
+    transform: translate(-50%, -50%) scaleY(1.1);
+    font-size: 3.3rem;
+    font-weight: bolder;
+    font-family: Arial, sans-serif;
+    color: rgb(27, 27, 27);
+    -webkit-text-stroke: 0.1rem white;
+    pointer-events: none;
+    user-select: none;
+    z-index: 13;
+    line-height: 1;
+}
+
+.bunny-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.bunny-title {
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: -1rem;
+}
+.bunny-girl {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: rgb(225, 106, 126);
+    text-align: center;
+    margin-top: 1.5rem;
+}
+.bunny-boy {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: rgb(80, 147, 198);
+    text-align: center;
+    margin-top: 1.5rem;
+}
+.bunny-price {
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-top: -2.5rem;
+}
+.bunny-detail {
+    font-size: 1rem;
+    margin-top: -2.5rem;
+    text-align: center;
 }
 
 /* Content container */
 #center {
-    max-width: 1000px; /* Set max width */
-    width: 90%; /* Ensure it adapts to smaller screens */
-    padding: 15px;
-    margin: 0 auto; /* Center container */
+    max-width: 70vw;
+    width: 90%;
+    padding: 1rem;
+    margin: 0 auto;
     display: flex;
-    flex-direction: column; /* Stack content vertically on smaller screens */
+    flex-direction: column;
+    position: relative;
 }
 
-/* Text alignment */
-.text { 
-    max-width: 55%; /* Make text container take up to 50% of the container */
-    margin-right: 3vw;
+img[src="bunny.jpg"] {
+    width: 100%;
+    max-width: 40%;
+    height: auto;
+    margin-bottom: 1rem;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
 }
 
-/* Content flexbox alignment for side-by-side layout */
-.content {
-    display: flex;
-    align-items: flex-start; /* Align items at the top to keep them together */
-    justify-content: flex-start; /* Ensure content stays next to each other */
-    margin-top: 80px;
-    flex-wrap: nowrap; /* Prevent wrapping on smaller screens */
-    gap: 20px; /* Add spacing between the image and text */
+img[src="mailicon.png"], img[src="phone.jpg"] {
+    max-width: 4.5rem;
+    border-radius: 15px;
 }
 
-/* Image styling */
-img {
-    width: 24vw; /* Make image take 35% of the container width */
-    height: auto; /* Maintain aspect ratio */
-    margin-right: 20px; /* Add some space between the image and text */
-    border-radius: 15px; /* Adjust the value for more or less curvature */
-    transition: transform 0.3s ease; /* Smooth transition for hover effect */
+img[src="phone.jpg"]:hover {
+    transform: scale(1.2);
+    content: url('phonehover.png');
 }
-
-/* Specific icon styling */
-img[src="discordicon.png"],
-img[src="youtubeicon.png"],
-img[src="mailicon.png"] {
-    max-width: 6%; /* Resize the specific icons */
-}
-img[src="spotifyicon.png"], img[src="instagramicon.png"]{
-    max-width: 4.5%; /* Resize the specific icons */
-}
-
-/* Hover effect for icons */
-img[src="discordicon.png"]:hover {
-    transform: scale(1.2); /* Increase size */
-    content: url('discordicon-hover.png'); /* Change icon on hover */
-}
-
-img[src="instagramicon.png"]:hover {
-    transform: scale(1.2); /* Increase size */
-    content: url('instagramicon-hover.png'); /* Change icon on hover */
-}
-
-img[src="youtubeicon.png"]:hover {
-    transform: scale(1.2); /* Increase size */
-    content: url('youtubeicon-hover.png'); /* Change icon on hover */
-}
-
-img[src="spotifyicon.png"]:hover {
-    transform: scale(1.2); /* Increase size */
-    content: url('spotifyicon-hover.png'); /* Change icon on hover */
-}
-
 img[src="mailicon.png"]:hover {
-    transform: scale(1.2); /* Increase size */
-    content: url('mailicon-hover.png'); /* Change icon on hover */
+    transform: scale(1.2);
+    content: url('mailicon-hover.png');
 }
 
-img[src="open.png"] {
-    max-width: 16%;
-}/* Header styles */
 h1 {
-    font-size: 1.2vw;
     color: rgb(57, 54, 57);
     font-family: Georgia, 'Times New Roman', Times, serif;
     margin: 0;
-    margin-top: 3vw;
-    padding-top: 3vw;
-
-    /* Rotate the h1 */
-   
+    font-size: 6vw;
+    margin-top: 1vw;
 }
 
-
-h2 {
-    font-size: 1.5vw; /* Smaller subtitle */
+p2 {
+    font-size: 1.5vw;
     color: rgb(57, 54, 57);
     font-family: Georgia, 'Times New Roman', Times, serif;
-}
-
-.p2 {
-    margin-top: 0; /* Remove top margin */
-    font-size: 1.2vw; /* Responsive font size for paragraphs */
-    color: rgb(57, 54, 57);
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    margin-bottom: 15px; /* Add bottom margin for spacing */
-    padding-top: 4vw; /* Move the p element lower */
-    
-    
-}
-p{
-    font-size: 1.2vw;
+    padding-top: 1vw;
 }
 
 /* Styling for buttons */
 button {
     font-weight: bold;
-    font-size: 1vw; /* Responsive font size */
+    font-size: 1.2rem;
     display: inline-block;
     background-color: white;
-    color: rgb(136, 82, 145);
-    padding: 10px 20px; /* Vertical and horizontal padding */
+    color: rgb(174, 155, 121);
+    padding: 10px 20px;
     text-decoration: none;
-    border: 2px solid rgb(136, 82, 145); /* Add border to define shape */
-    border-radius: 50px; /* Create oval shape */
+    border: 2px solid rgb(174, 155, 121);
+    border-radius: 50px;
     font-family: Georgia, 'Times New Roman', Times, serif;
-    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s; /* Smooth transition for hover effect */
-    line-height: 1; /* Ensure button text is centered vertically */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow effect */
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+    line-height: 1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
-
-/* Hover effect for buttons */
 button:hover {
-    background-color: rgb(224, 200, 237); /* Change background color on hover */
-    color: rgb(136, 82, 145); /* Maintain text color */
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Increase shadow effect on hover */
+    background-color: rgb(225, 202, 162);
+    color: rgb(174, 155, 121);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
 
-/* Wavy border styling */
+/* Decorative bottom wave */
 #wavy-border {
-    width: 100vw;
-    height: 200px;
-    margin-top: 0;
+    position: relative;
+    z-index: -2;
+    width: 100%;
+    height: 9vw;
+    color: rgb(174, 155, 121);
+    margin-top: -11vw;
 }
-
-/* Ensure wavy border is positioned correctly */
-#container {
-    margin-bottom: 0;
-}
-
-/* Bottom border styling */
 #border2 {
-    margin-top: 10px;
     width: 100vw;
     height: 20px;
-    background-color: rgb(136, 82, 145);
+    z-index: -2;
+    background-color: rgb(174, 155, 121);
     display: flex;
-    justify-content: center; /* Horizontally center */
+    justify-content: center;
 }
 
-/* Responsive adjustments for smaller screens */
-@media (max-width: 1024px) {
+/* Hover for link wrapping bunny item */
+.bunny-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+.bunny-link:hover .bunny-item {
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    transform: scale(1.02);
+    transition: 0.2s ease;
+}
+
+/* Text + image layout section */
+.text {
+    max-width: 55%;
+    margin-right: 3vw;
+}
+.content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-top: 80px;
+    flex-wrap: nowrap;
+    gap: 20px;
+}
+
+@media (min-width: 700px) and (max-width: 900px) {
+    .bunny-title {
+        margin-bottom: 1rem;
+    }   
+    .bunny-boy {
+        margin-top: -1rem;
+    }  
+     .bunny-girl {
+        margin-top: -1rem;
+        margin-bottom: -2rem;
+    }  
+    .bunny-price {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }      
+     .bunny-detail {
+        font-size: 1.2rem;
+        margin-top: 2rem;
+    }       
+    .bunny-item {
+        width: 28vw;
+        margin-bottom: 1rem;
+    }
+    
     .content {
-        flex-direction: column; /* Stack image and text vertically on smaller screens */
-        align-items: center; /* Center-align the content */
-    }
-
-    img[src="Untitled304_20240908211047.png"] {
-        width: 50%; /* Full width image on small screens */
-        margin: 0 450px 50px 0; /* Add margin for spacing */
-    }
-
-    .competitions-container {
-        width: 50%; /* Adjust competition container width for smaller screens */
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 90vw;
+        margin: 2rem auto 0 auto;
     }
 
     .text {
-        max-width: 100%; /* Full width text on small screens */
-        margin-left: 0;
+        max-width: 90vw;
+        margin: 1rem auto 4rem auto;
     }
 
-    h1 {
-        font-size: 6vw; /* Smaller heading */
+    /* Align bunny-container with same width */
+    .bunny-container {
+        width: 90vw;
+        margin: 0 auto;
+        justify-items: center;
+        grid-template-columns: repeat(2, 1fr); /* Two items per row */
+        grid-auto-rows: auto;
+    }
+        img[src="mailicon.png"], img[src="phone.png"]{
+                margin-left: -5rem;
+                max-width: 4rem; 
+                border-radius: 15px;
+        }
+        img[src="mailicon.png"]:hover, img[src="phonejh8.png"]:hover{
+            transform: scale(1.2); /* Increase size */
+            content: url('mailicon-hover.png'); /* Change icon on hover */
+        }
+    html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        margin: 0;
+        padding: 0;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none;  /* IE 10+ */
     }
 
-    h2 {
-        font-size: 3vw; /* Smaller subtitle */
+    .bunny-container::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+
+    body {
+        background: linear-gradient(-2deg, transparent 80%, rgb(225, 202, 162) 30%);
+        width: 100vw;
+        height: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    
+  .bunny-container {
+    grid-template-columns: repeat(3, 1fr); /* Two items per row */
+    gap: 1rem;
+    width: 95vw;
+    max-height: none;
+    overflow: visible;
+    grid-auto-rows: auto; /* Let rows grow based on content */
+  }
+
+
+    /* Bunny image fully centered with no negative margins */
+    img[src="bunny.jpg"] {
+        width: 100%;
+        max-width: 70vw;
+        margin: 0 auto 1rem -1.5vw;
+        margin-top:5rem;
+        display: block;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+    
+    .bunny-title {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-boy {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-girl {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-price {
+        font-weight: bold;
+        font-size: 1.5rem;
+        text-align: center;
+        margin-top: 1rem;
+        margin-left: 0 !important;
+    }
+    .bunny-detail {
+        font-size: 1rem;
+        margin-top: 2rem;
+        text-align: center;
+        margin-left: 0 !important;
     }
 
     p {
-        font-size: 2vw; /* Adjust paragraph font size */
+        font-size: 1.3rem;
+        margin: 0 auto 1rem -12rem;
+        font-style: italic;
+        color: rgb(57, 54, 57);
+        text-align: center;
+        max-width: 90vw;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
     }
-}
-
-/* Responsive adjustments for large screens */
-@media (min-width: 1440px) {
-    #center {
-        max-width: 1200px; /* Limit max-width for readability */
+    p2 {
+        font-size: 1.3rem; /* Add same styling as p */
+        margin: 0 auto -2rem -13rem;
+        font-style: italic;
+        color: rgb(57, 54, 57);
+        text-align: center;
+        max-width: 90vw;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+        display: block; /* Ensure it behaves like a block element */
     }
 
     h1 {
-        font-size: 100px; /* Adjust font size for large screens */
+        font-size: 3rem;
+        margin: 0 auto 1rem -11rem;
+        margin-top: -2rem;
+        text-align: center;
+        max-width: 90vw;
+        padding: 0;
+        box-sizing: border-box;
     }
 
-    h2 {
-        font-size: 50px; /* Adjust subtitle font size */
+    #border2 {
+        height: 0.8rem;
+        width: 100%;
     }
+
+.bunny-item .overlay-x {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -48%) scaleY(1.5);
+    font-size: clamp(20rem, 15vw, 0rem); /* Responsive to viewport/item width */
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    color: rgba(83, 81, 81, 0.4);
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+    line-height: 1;
 }
 
-/* Customizing the scrollbar */
-::-webkit-scrollbar {
-    width: 16px; /* Width of the vertical scrollbar */
-    height: 16px; /* Height of the horizontal scrollbar */
+.bunny-item .overlay-sold {
+    position: absolute;
+    top: 45%; 
+    left: 50%;
+    transform: translate(-50%, -50%) scaleY(1); /* Stretch vertically */
+    font-size: 3rem;
+    font-weight: bolder; /* Bold font weight */
+    font-family: Arial, sans-serif; /* Regular sans serif font */
+    color: rgb(27, 27, 27); /* Bright red */
+    -webkit-text-stroke: 0.1rem white; /* White border */
+    pointer-events: none;  /* So X does not block clicks */
+    user-select: none;
+    z-index: 13; /* Make sure it’s above the image and text */
+    line-height: 1;
 }
 
-::-webkit-scrollbar-track {
-    background: #eab8eb; /* Light purple background for the track */
 }
 
-::-webkit-scrollbar-thumb {
-    background: rgb(99, 67, 99); /* Medium purple for the thumb */
-    border-radius: 6px; /* Rounded corners for the thumb */
+@media (min-width: 900px) and (max-width: 1200px) {
+   .bunny-title {
+        margin-bottom: 1rem;
+    }   
+    .bunny-boy {
+        margin-top: -1rem;
+    }  
+     .bunny-girl {
+        margin-top: -1rem;
+        margin-bottom: -2rem;
+    }  
+    .bunny-price {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }      
+     .bunny-detail {
+        font-size: 1.2rem;
+        margin-top: 2rem;
+    }       
+    .bunny-item {
+        width: 22vw;
+        margin-bottom: 1rem;
+    }
+    
+
+    .text {
+        max-width: 90vw;
+        margin: 1rem auto 4rem auto;
+    }
+
+img[src="mailicon.png"], img[src="phone.png"]{
+        margin-left: -5rem;
+        max-width: 4rem; 
+}
+img[src="mailicon.png"]:hover, img[src="phonejh8.png"]:hover{
+    transform: scale(1.2); /* Increase size */
+    content: url('mailicon-hover.png'); /* Change icon on hover */
+}
+    html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none;  /* IE 10+ */
+    }
+
+    .bunny-container::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+
+    body {
+        background: linear-gradient(-2deg, transparent 85%, rgb(225, 202, 162) 30%);
+        width: 100vw;
+        height: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    
+  .bunny-container {
+    grid-template-columns: repeat(4, 1fr); /* Two items per row */
+    gap: 1rem;
+    width: 95vw;
+    max-height: none;
+    overflow: visible;
+    grid-auto-rows: auto; /* Let rows grow based on content */
+  }
+
+
+        /* Then update the bunny image rule */
+        img[src="bunny.jpg"] {
+            width: 100%;
+            max-width: 46vw;
+            margin-left: -5rem;
+            margin-right: 15rem;
+        }
+
+
+        
+    .bunny-title {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-boy {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-girl {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-price {
+        font-weight: bold;
+        font-size: 1.5rem;
+        text-align: center;
+        margin-top: 1rem;
+        margin-left: 0 !important;
+    }
+    .bunny-detail {
+        font-size: 1rem;
+        margin-top: 2rem;
+        text-align: center;
+        margin-left: 0 !important;
+    }
+
+    p {
+        font-size: 3vw;
+        margin: 0 auto 1rem -14rem;
+        font-style: italic;
+        color: rgb(57, 54, 57);
+        text-align: center;
+        max-width: 90vw;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+    p2 {
+        font-size: 2vw; /* Add same styling as p */
+        margin: 0 auto -2rem -15rem;
+        font-style: italic;
+        color: rgb(57, 54, 57);
+        text-align: center;
+        max-width: 90vw;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+        display: block; /* Ensure it behaves like a block element */
+    }
+
+    h1 {
+        font-size: 6vw;
+        margin: 0 auto 1rem -14rem;
+        text-align: center;
+        max-width: 90vw;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    #border2 {
+        height: 0.8rem;
+        width: 100%;
+    }
+
+.bunny-item .overlay-x {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -48%) scaleY(1.5);
+    font-size: clamp(20rem, 15vw, 0rem); /* Responsive to viewport/item width */
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    color: rgba(83, 81, 81, 0.4);
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+    line-height: 1;
 }
 
+.bunny-item .overlay-sold {
+    position: absolute;
+    top: 45%; 
+    left: 50%;
+    transform: translate(-50%, -50%) scaleY(1); /* Stretch vertically */
+    font-size: 3rem;
+    font-weight: bolder; /* Bold font weight */
+    font-family: Arial, sans-serif; /* Regular sans serif font */
+    color: rgb(27, 27, 27); /* Bright red */
+    -webkit-text-stroke: 0.1rem white; /* White border */
+    pointer-events: none;  /* So X does not block clicks */
+    user-select: none;
+    z-index: 13; /* Make sure it’s above the image and text */
+    line-height: 1;
+}
+
+}
+
+/*small screens*/
+@media (max-width: 700px) {
+  img[src="mailicon.png"], img[src="phone.png"]{
+        margin-left: -4rem;
+        max-width: 4rem; 
+}
+img[src="mailicon.png"]:hover, img[src="phonejh8.png"]:hover{
+    transform: scale(1.2); /* Increase size */
+    content: url('mailicon-hover.png'); /* Change icon on hover */
+}
+    html, body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        margin: 0;
+        padding: 0;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none;  /* IE 10+ */
+    }
+
+    .bunny-container::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+
+    body {
+        background: linear-gradient(-2deg, transparent 87%, rgb(225, 202, 162) 30%);
+        width: 100vw;
+        height: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    
+  .bunny-container {
+    grid-template-columns: repeat(2, 1fr); /* Two items per row */
+    gap: 1rem;
+    width: 90vw;
+    margin: 2rem auto;
+    padding: 1rem;
+    max-height: none;
+    overflow: visible;
+    grid-auto-rows: auto; /* Let rows grow based on content */
+  }
+
+  .bunny-item {
+    width: 100%;
+    height: auto; /* Allow item height to grow */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+
+  .bunny-item img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+
+  }
+  
+    .content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-top: 6rem;
+        width: 90vw;
+        max-width: 90vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .text {
+        max-width: 90vw;
+        margin: 1rem 0 4rem 0;
+        text-align: center;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* Bunny image fully centered with no negative margins */
+    img[src="bunny.jpg"] {
+        width: 100%;
+        max-width: 90vw;
+        margin: 0 auto 1rem -13.25vw;
+        display: block;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+    
+    .bunny-title {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-boy {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-girl {
+        margin-top: 1rem;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-left: 0 !important;
+        text-align: center;
+        margin-bottom: -1rem;
+    }
+    .bunny-price {
+        font-weight: bold;
+        font-size: 1.5rem;
+        text-align: center;
+        margin-top: 1rem;
+        margin-left: 0 !important;
+    }
+    .bunny-detail {
+        font-size: 1rem;
+        margin-top: 2rem;
+        text-align: center;
+        margin-left: 0 !important;
+    }
+
+    p {
+        font-size: 1.3rem;
+        margin: 0 auto 1rem -28vw;
+        font-style: italic;
+        color: rgb(57, 54, 57);
+        text-align: center;
+        max-width: 90vw;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+    }
+    p2 {
+        font-size: 1.3rem; /* Add same styling as p */
+        margin: 0 auto -2rem -28vw;
+        font-style: italic;
+        color: rgb(57, 54, 57);
+        text-align: center;
+        max-width: 90vw;
+        padding-left: 0;
+        padding-right: 0;
+        box-sizing: border-box;
+        display: block; /* Ensure it behaves like a block element */
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin: 0 auto 1rem -28vw;
+        margin-top: -2rem;
+        text-align: center;
+        max-width: 90vw;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    #border2 {
+        height: 0.8rem;
+        width: 100%;
+    }
+
+.bunny-item .overlay-x {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -48%) scaleY(1.5);
+    font-size: clamp(19rem, 15vw, 0rem); /* Responsive to viewport/item width */
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    color: rgba(83, 81, 81, 0.4);
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+    line-height: 1;
+}
+
+.bunny-item .overlay-sold {
+    position: absolute;
+    top: 45%; 
+    left: 50%;
+    transform: translate(-50%, -50%) scaleY(1); /* Stretch vertically */
+    font-size: 3rem;
+    font-weight: bolder; /* Bold font weight */
+    font-family: Arial, sans-serif; /* Regular sans serif font */
+    color: rgb(27, 27, 27); /* Bright red */
+    -webkit-text-stroke: 0.1rem white; /* White border */
+    pointer-events: none;  /* So X does not block clicks */
+    user-select: none;
+    z-index: 13; /* Make sure it’s above the image and text */
+    line-height: 1;
+}
+
+}
