@@ -1,0 +1,161 @@
+/* ============ RESET & LAYOUT ============ */
+* { box-sizing: border-box; }
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+/* Background & page behavior
+   We keep the page itself non-scrollable and let the essay scroll internally.
+   If you ever want the page to scroll instead, change body.overflow to 'auto'. */
+body {
+    background: linear-gradient(-4deg, transparent 60%, rgb(225, 201, 237) 40%);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden; /* keep overall page fixed */
+    -webkit-font-smoothing: antialiased;
+}
+button { font-weight: bold; font-size: 1vw; /* Responsive font size */ display: inline-block; background-color: white; color: rgb(136, 82, 145); padding: 10px 20px; /* Vertical and horizontal padding */ text-decoration: none; border: 2px solid rgb(136, 82, 145); /* Add border to define shape */ border-radius: 50px; /* Create oval shape */ font-family: Georgia, 'Times New Roman', Times, serif; transition: background-color 0.3s, color 0.3s, box-shadow 0.3s; /* Smooth transition for hover effect */ line-height: 1; /* Ensure button text is centered vertically */ box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow effect */ } button:hover { background-color: rgb(224, 200, 237); /* Change background color on hover */ color: rgb(136, 82, 145); /* Maintain text color */ box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Increase shadow effect on hover */ }
+
+/* NAV BAR (fixed at top) */
+/* NAV BAR (fixed at top) */
+#border {
+    display: flex;
+    justify-content: center;
+    gap: 0; /* Remove spacing between buttons */
+    position: fixed;
+    top: 12px;
+    left: 0;
+    right: 0;
+    padding: 8px 16px;
+    z-index: 1000;
+    pointer-events: auto;
+}
+
+/* NAV BUTTONS */
+#border a { text-decoration: none; }
+
+#border button:hover {
+    transform: translateY(-2px);
+    background-color: rgb(236, 218, 238);
+}
+img[src="waves.webp"] {
+     margin-top: -3vw;
+     margin-left: -0vw;
+     width: 100vw; 
+    }
+/* CENTER AREA */
+#center {
+    width: 100%;
+    height: 100%;
+    padding-top: 6.5rem; /* space under nav */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+/* MAIN TITLE */
+h1 {
+    margin: 0 0 0 7vw;
+    font-size: clamp(36px, 8vw, 100px);
+    color: rgb(68, 66, 68);
+    line-height: 0.95;
+}
+
+/* IMAGE + TEXT LAYOUT */
+.image-text-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 3vw;
+    width: 90vw;
+    margin-left: 7vw;
+}
+
+/* PROFILE IMAGE */
+.profile-img {
+    width: 30vw;
+    height: 30vw;
+    min-width: 200px;
+    min-height: 200px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    flex-shrink: 0;
+}
+
+/* ============ ESSAY CARD ============ */
+/* Visible white card that contains the scrollable essay */
+.essay-container {
+    width: 60vw;
+    max-width: 900px;
+    height: 55vh;                /* makes sure text needs scrolling */
+    min-height: 420px;
+    background-color: #ffffff;   /* solid white */
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+    border: 3px solid rgba(136,82,145,0.14);
+    display: flex;
+    flex-direction: column;
+}
+.scroll-box p {
+    font-size: clamp(20px, 2.5vw, 32px);  /* slightly bigger text */
+    line-height: 1.8;
+}
+
+/* Inner scroll area — only this scrolls */
+.scroll-box {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 6px; /* space for scrollbar */
+}
+
+/* Make scrollbar visible and slim */
+.scroll-box::-webkit-scrollbar { width: 10px; }
+.scroll-box::-webkit-scrollbar-thumb {
+    background: linear-gradient(rgb(136,82,145), rgb(180,120,190));
+    border-radius: 10px;
+}
+.scroll-box::-webkit-scrollbar-track { background: transparent; }
+
+/* BIGGER TEXT so scrolling is required */
+.scroll-box p {
+    font-size: clamp(18px, 2.2vw, 28px); /* significantly larger */
+    line-height: 1.7;
+    color: rgb(57, 54, 57);
+    margin: 0 0 1rem 0;
+}
+
+/* decorative waves image (bottom) */
+.img1 {
+    width: calc(100% - 14vw);
+    margin-left: 7vw;
+    margin-top: 1.5rem;
+    pointer-events: none;
+}
+
+/* ============ MOBILE / RESPONSIVE ============ */
+@media (max-width: 1024px) {
+    .image-text-container { width: 86vw; margin-left: 7vw; gap: 4vw; }
+    .profile-img { width: 40vw; height: 40vw; min-width: auto; min-height: auto; }
+    .essay-container { width: 78vw; height: 62vh; padding: 20px; }
+    .scroll-box p { font-size: clamp(16px, 4.6vw, 22px); }
+    #border button { font-size: 3.6vw; padding: 8px 14px; }
+    h1 { font-size: clamp(28px, 9vw, 56px); margin-left: 6vw; }
+}
+
+/* very small phones in portrait */
+@media (max-width: 420px) {
+    #center { padding-top: 5.5rem; }
+    .image-text-container { flex-direction: column; align-items: center; margin-left: 0; }
+    h1 { margin-left: 4vw; text-align: left; }
+    .essay-container { width: 90vw; height: 68vh; padding: 18px; border-radius: 14px; }
+    .scroll-box p { font-size: 5.2vw; line-height: 1.6; }
+}
+
+/* DEBUG (uncomment if needed):
+.essay-container { outline: 3px dashed red; }
+*/

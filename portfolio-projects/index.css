@@ -1,0 +1,156 @@
+/* ============ RESET & LAYOUT ============ */
+* { box-sizing: border-box; }
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    overflow: hidden; /* Page itself doesn't scroll */
+}
+
+/* BODY BACKGROUND */
+body {
+    background: linear-gradient(-4deg, transparent 60%, rgb(225, 201, 237) 40%);
+    width: 100vw;
+    min-height: 100vh;
+}
+
+/* NAV BAR */
+#border {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 10px 0;
+    z-index: 1000;
+   
+}
+
+button { font-weight: bold; font-size: 1vw; /* Responsive font size */ display: inline-block; background-color: white; color: rgb(136, 82, 145); padding: 10px 20px; /* Vertical and horizontal padding */ text-decoration: none; border: 2px solid rgb(136, 82, 145); /* Add border to define shape */ border-radius: 50px; /* Create oval shape */ font-family: Georgia, 'Times New Roman', Times, serif; transition: background-color 0.3s, color 0.3s, box-shadow 0.3s; /* Smooth transition for hover effect */ line-height: 1; /* Ensure button text is centered vertically */ box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow effect */ } button:hover { background-color: rgb(224, 200, 237); /* Change background color on hover */ color: rgb(136, 82, 145); /* Maintain text color */ box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Increase shadow effect on hover */ }
+
+#border a { text-decoration: none; }
+#border button {
+    font-weight: bold;
+    font-size: 1vw;
+    display: inline-block;
+    background-color: white;
+    color: rgb(136, 82, 145);
+    padding: 10px 20px;
+    border: 2px solid rgb(136, 82, 145);
+    border-radius: 50px;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s, transform 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+#border button:hover { background-color: rgb(224, 200, 237); transform: translateY(-2px); }
+
+/* PROJECT CONTAINER WRAPPER - handles internal scrolling */
+.project-container-wrapper {
+    height: calc(100vh - 70px); /* nav height buffer */
+    overflow-y: auto;
+    padding-top: 80px; /* space from nav */
+}
+/* PROJECT CARDS LAYOUT */
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+    padding: 0 2vw;
+    gap: 1.5vw;
+}
+
+/* WAVY BORDER — BEHIND PROJECT CARDS */
+#wavy-border {
+    width: 100vw;
+    height: 5vw;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    margin-bottom: 2rem;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#border2 {
+    width: 100vw;
+    height: 20px;
+    background-color: rgb(136, 82, 145);
+    position: fixed;
+    bottom:0;
+    left: 0;
+    z-index: -1;
+}
+
+/* PROJECT CARDS — IN FRONT OF WAVE */
+.project-container-wrapper {
+    position: relative;
+    z-index: 1;
+}
+/* PROJECT CARD */
+.project-card {
+    flex: 1;
+    position: relative;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 2vw;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Pop-up hover effect */
+.project-card:hover { 
+    transform: translateY(-10px); 
+    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+/* Only gray when "View Project" hovered */
+.project-card a:hover { color: #00b894; }
+.project-card a:hover ~ .scroll-box,
+.project-card a:hover ~ * {
+    background-color: #f3f3f3;
+}
+
+/* Project image */
+.competition-icon {
+    width: 5vw;
+    height: 5vw;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: white;
+    padding: 0.2vw;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    position: absolute;
+    top: 1vw;
+    right: 1.5vw;
+}
+
+/* Project text */
+.project-text h1 { font-size: 2.5vw; margin-bottom: 1vw; }
+.scroll-box { max-height: 150px; overflow-y: auto; padding-right: 8px; margin-bottom: 1rem; }
+.scroll-box::-webkit-scrollbar { width: 8px; }
+.scroll-box::-webkit-scrollbar-thumb { background: linear-gradient(rgb(136,82,145), rgb(180,120,190)); border-radius: 10px; }
+.scroll-box::-webkit-scrollbar-track { background: transparent; }
+.scroll-box p { font-size: clamp(16px,1.2vw,20px); line-height: 1.6; margin: 0; }
+
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 1024px) {
+    .project-container { flex-direction: column; align-items: center; gap: 2rem; }
+    .project-card { width: 80vw; padding: 4vw; }
+    .competition-icon { width: 12vw; height: 12vw; top: 2vw; right: 2vw; }
+    .project-text h1 { font-size: 5vw; }
+    .scroll-box { max-height: 120px; }
+    #border button { font-size: 3.6vw; padding: 8px 14px; }
+}
+
+@media (max-width: 420px) {
+    .project-card { width: 90vw; padding: 3vw; }
+    .competition-icon { width: 15vw; height: 15vw; top: 2vw; right: 2vw; }
+    .project-text h1 { font-size: 6vw; }
+    .scroll-box { max-height: 100px; }
+    #border button { font-size: 5vw; padding: 6px 12px; }
+}
